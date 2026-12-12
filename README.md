@@ -1,5 +1,10 @@
-# New version.
-KHOA S-100 Viewer 1.0.25 is now available.
+<!-- latest-release:start -->
+# Latest release
+**[KHOA S-100 Viewer 1.0.25](https://github.com/S-100ExpertTeam/khoa-s100-viewer/releases/tag/v1.0.25)** was released on 2025-06-16.
+
+Download the installer from the [latest release](https://github.com/S-100ExpertTeam/khoa-s100-viewer/releases/latest).
+Changes in each version are listed in [CHANGELOG.md](CHANGELOG.md).
+<!-- latest-release:end -->
 
 # About KHOA S-100 Viewer
 KHOA S-100 Viewer is a GIS software that complies with the IHO S-100 standard.  

@@ -1,0 +1,46 @@
+name: Sync README and CHANGELOG with the latest release
+
+# The installer is a release asset, so publishing a version adds no commit.
+# This copies the latest release into README.md and CHANGELOG.md, so the
+# repository shows the same version and date as the Releases page.
+
+on:
+  release:
+    types: [published, edited]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-release
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Update README.md and CHANGELOG.md
+        id: sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 .github/scripts/sync_release.py
+
+      - name: Commit the result
+        env:
+          TAG: ${{ steps.sync.outputs.tag }}
+        run: |
+          git add README.md CHANGELOG.md
+          if git diff --cached --quiet; then
+            echo "Already in line with $TAG."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs: sync README and CHANGELOG with release $TAG"
+          git push
