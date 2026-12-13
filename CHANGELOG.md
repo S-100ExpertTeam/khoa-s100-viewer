@@ -3,6 +3,25 @@
 Changes in each version of KHOA S-100 Viewer, newest first.
 This file is written from the release notes when a release is published.
 
+## 1.0.26 (2026-12-13)
+### New Features
+* The installer now lets you choose the install folder. The default is `C:\Program Files\KHOA S-100 Viewer`. An upgrade offers the folder of the existing install.
+* Dataset Manager: datasets, feature catalogues, portrayal catalogues and support files are installed into a System Database on this computer.
+* S-100 Part 15 protected exchange sets can be decrypted.
+* S-128, S-130 and S-131 are supported.
+
+### Improvements
+* The viewer is now a 64-bit application.
+* Settings, the last view and working files are kept in `%LOCALAPPDATA%\KHOA S-100 Viewer`. Nothing is written to the install folder.
+* XSLT portrayal no longer uses Microsoft XML Core 4.0.
+
+### Bug Fixes
+* Fixed a crash when loading an S-100 GML dataset on a computer without Microsoft XML Core 4.0.
+* Fixed the display of complex attributes.
+* Fixed garbled Korean text from feature catalogues.
+* The catalogue select dialog now shows the product id and version.
+* ESC now clears the pick highlight wherever the focus is.
+
 ## 1.0.25 (2025-06-16)
 ### Bug fixes
 * Fixed an issue with rendering maps

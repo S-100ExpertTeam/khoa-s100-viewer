@@ -1,6 +1,6 @@
 <!-- latest-release:start -->
 # Latest release
-**[KHOA S-100 Viewer 1.0.25](https://github.com/S-100ExpertTeam/khoa-s100-viewer/releases/tag/v1.0.25)** was released on 2025-06-16.
+**[KHOA S-100 Viewer 1.0.26](https://github.com/S-100ExpertTeam/khoa-s100-viewer/releases/tag/v1.0.26)** was released on 2026-12-13.
 
 Download the installer from the [latest release](https://github.com/S-100ExpertTeam/khoa-s100-viewer/releases/latest).
 Changes in each version are listed in [CHANGELOG.md](CHANGELOG.md).
