@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KHOA S-100 Viewer</title>
+<meta name="description" content="A free Windows program that opens and displays IHO S-100 datasets: electronic charts, bathymetry, water levels, currents and navigational warnings.">
+<link rel="alternate" hreflang="ko" href="ko/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="./">KHOA S-100 Viewer</a>
+      <nav aria-label="Sections">
+        <a href="#install">Install</a>
+        <a href="#open">Open a dataset</a>
+        <a href="#features">Features</a>
+        <a href="#products">Products</a>
+        <a href="#help">Help</a>
+        <a href="ko/" lang="ko" hreflang="ko">한국어</a>
+      </nav>
+    </div>
+    <div class="hero">
+      <h1>KHOA S-100 Viewer</h1>
+      <p>A free Windows program that opens and displays datasets of the IHO S-100 standard: electronic navigational charts, bathymetry, water levels, surface currents, navigational warnings and more.</p>
+      <div class="actions">
+        <a class="btn" id="download" href="https://github.com/S-100ExpertTeam/khoa-s100-viewer/releases/latest">Download for Windows</a>
+        <a class="btn ghost" href="https://github.com/S-100ExpertTeam/khoa-s100-viewer/raw/master/Documents/User%20Manual%20-%20EN.pdf">User manual (PDF)</a>
+      </div>
+      <p class="version" id="version" data-template="Latest version {version}, released on {date}. 64-bit Windows."></p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="about">
+    <h2>What it is</h2>
+    <p>KHOA S-100 Viewer was made by the Korea Hydrographic and Oceanographic Agency (KHOA) to check and test S-100 data and catalogues. It reads datasets in ISO/IEC 8211, GML and HDF5 and draws them with the portrayal catalogue of each product.</p>
+    <p>The charts are read, portrayed and drawn with <a href="https://github.com/S-100ExpertTeam/OpenS100">OpenS100</a>, the open-source S-100 library of the S-100 Expert Team.</p>
+  </section>
+
+  <section id="install">
+    <h2>Download and install</h2>
+    <ol class="steps">
+      <li>Open the <a href="https://github.com/S-100ExpertTeam/khoa-s100-viewer/releases/latest">latest release</a> and download <code>KHOA.S-100.Viewer.&lt;version&gt;.-.Installer.exe</code> from <strong>Assets</strong>.</li>
+      <li>Run the installer. Windows asks for administrator permission.</li>
+      <li>Choose the install folder. The default is <code>C:\Program Files\KHOA S-100 Viewer</code>. When you upgrade, the installer offers the folder of the existing install.</li>
+      <li>Choose whether to create a desktop shortcut, then select <strong>Install</strong>.</li>
+      <li>Select <strong>Finish</strong>. The viewer starts if <strong>Launch KHOA S-100 Viewer</strong> is ticked.</li>
+    </ol>
+    <div class="grid">
+      <div class="card">
+        <h3>System requirements</h3>
+        <ul>
+          <li>64-bit Windows</li>
+          <li>2 GB of memory or more</li>
+          <li>1 GB of disk space or more</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>If the viewer does not start</h3>
+        <p>Install the <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Microsoft Visual C++ Redistributable for Visual Studio 2015-2022 (x64)</a> and try again.</p>
+      </div>
+      <div class="card">
+        <h3>Upgrade and uninstall</h3>
+        <p>To upgrade, run the new installer over the existing install. Your settings are kept. To uninstall, use <strong>Settings &gt; Apps &gt; Installed apps</strong> in Windows.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="run">
+    <h2>Run</h2>
+    <p>Start <strong>KHOA S-100 Viewer</strong> from the Start menu or the desktop shortcut, or run <code>bin\KHOA S-100 Viewer.exe</code> in the install folder. The viewer opens with a world base map.</p>
+    <p class="muted">Settings, the last view and working files are kept in <code>%LOCALAPPDATA%\KHOA S-100 Viewer</code>. Nothing is written to the install folder.</p>
+  </section>
+
+  <section id="open">
+    <h2>Open a dataset</h2>
+    <ol class="steps">
+      <li>Select <strong>Open</strong> in the <strong>Layer</strong> group of the ribbon.</li>
+      <li>Choose a dataset file: ISO/IEC 8211 (<code>.000</code>), GML (<code>.gml</code>) or HDF5 (<code>.h5</code>).</li>
+      <li>The viewer picks the feature catalogue and portrayal catalogue of the product and draws the dataset. If more than one catalogue fits, choose one in the dialog.</li>
+      <li>Select <strong>Zoom to Layer</strong> to move the map to the dataset.</li>
+    </ol>
+    <p>To see what a feature is, select the layer in the Layer Manager and then select the feature on the map. Its attributes, geometry and related objects appear in the side panels.</p>
+  </section>
+
+  <section id="features">
+    <h2>What you can do</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>View</h3>
+        <ul>
+          <li>Move the map by dragging; zoom with the mouse wheel, the zoom buttons or an area you draw.</li>
+          <li>Go to a latitude and longitude that you type in.</li>
+          <li>Turn the world base map on and off.</li>
+          <li>See the position of the pointer and the display scale.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Layers</h3>
+        <ul>
+          <li>Open several datasets at once, each as a layer.</li>
+          <li>Turn layers on and off, change their drawing order, and close them.</li>
+          <li>Read the dataset identification: product, edition, encoding and more.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Feature information</h3>
+        <ul>
+          <li>Select a feature to read its attributes, including complex attributes.</li>
+          <li>Read its vector information: points, curves, surfaces and their associations.</li>
+          <li>See the related features and information types.</li>
+          <li>List features without geometry and the information types of a dataset.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Measure</h3>
+        <ul>
+          <li>Measure a distance or an area on the map.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Gridded data</h3>
+        <ul>
+          <li>S-102 bathymetry is shaded with the safety depth of the settings.</li>
+          <li>S-104 water levels and S-111 surface currents are shown for the time you select.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Dataset Manager</h3>
+        <ul>
+          <li>Install datasets, feature catalogues, portrayal catalogues and support files into a System Database on your computer.</li>
+          <li>Decrypt exchange sets protected with S-100 Part 15.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="products">
+    <h2>Supported products</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Product</th><th scope="col">Name</th><th scope="col">Format</th></tr></thead>
+        <tbody>
+          <tr><td>S-101</td><td>Electronic Navigational Chart</td><td>ISO/IEC 8211</td></tr>
+          <tr><td>S-102</td><td>Bathymetric Surface</td><td>HDF5</td></tr>
+          <tr><td>S-104</td><td>Water Level Information for Surface Navigation</td><td>HDF5</td></tr>
+          <tr><td>S-111</td><td>Surface Currents</td><td>HDF5</td></tr>
+          <tr><td>S-122</td><td>Marine Protected Areas</td><td>GML</td></tr>
+          <tr><td>S-123</td><td>Marine Radio Services</td><td>GML</td></tr>
+          <tr><td>S-124</td><td>Navigational Warnings</td><td>GML</td></tr>
+          <tr><td>S-127</td><td>Marine Traffic Management</td><td>GML</td></tr>
+          <tr><td>S-128</td><td>Catalogue of Nautical Products</td><td>GML</td></tr>
+          <tr><td>S-130</td><td>Polygonal Demarcations of Global Sea Areas</td><td>GML</td></tr>
+          <tr><td>S-131</td><td>Marine Harbour Infrastructure</td><td>GML</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top:14px">The catalogues of these products are installed with the viewer. Other catalogues can be added in the Dataset Manager. Many S-100 product specifications are still being written, so a dataset made for a different version than the installed catalogue may not be drawn in full.</p>
+  </section>
+
+  <section id="help">
+    <h2>Help</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Documents</h3>
+        <ul>
+          <li><a href="https://github.com/S-100ExpertTeam/khoa-s100-viewer/raw/master/Documents/User%20Manual%20-%20EN.pdf">User manual, English (PDF)</a></li>
+          <li><a href="https://github.com/S-100ExpertTeam/khoa-s100-viewer/raw/master/Documents/User%20Manual%20-%20KR.pdf">User manual, Korean (PDF)</a></li>
+          <li><a href="https://github.com/S-100ExpertTeam/khoa-s100-viewer/blob/master/CHANGELOG.md">Changes in each version</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Problems and questions</h3>
+        <p>Add an issue on <a href="https://github.com/S-100ExpertTeam/khoa-s100-viewer/issues">GitHub Issues</a>. It helps to say the version of the viewer, the product and version of the dataset, and what you did before the problem appeared.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <ul>
+      <li><a href="https://www.khoa.go.kr/eng/">Korea Hydrographic and Oceanographic Agency (KHOA)</a></li>
+      <li><a href="https://www.kriso.re.kr/eng/">Korea Research Institute of Ships and Ocean (KRISO)</a></li>
+      <li>BLUEMAP Inc.</li>
+    </ul>
+    <p>KHOA S-100 Viewer is released under the <a href="https://github.com/S-100ExpertTeam/khoa-s100-viewer/blob/master/LICENSE.TXT">LGPLv3</a>. <a href="https://github.com/S-100ExpertTeam/khoa-s100-viewer">GitHub repository</a></p>
+  </div>
+</footer>
+<script src="latest.js"></script>
+</body>
+</html>

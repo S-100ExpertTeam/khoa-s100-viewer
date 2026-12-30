@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KHOA S-100 Viewer</title>
+<meta name="description" content="IHO S-100 데이터셋(전자해도, 수심, 조위, 해류, 항행경보)을 열어 표시하는 무료 Windows 프로그램입니다.">
+<link rel="alternate" hreflang="en" href="../">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="./">KHOA S-100 Viewer</a>
+      <nav aria-label="목차">
+        <a href="#install">설치</a>
+        <a href="#open">데이터셋 열기</a>
+        <a href="#features">기능</a>
+        <a href="#products">지원 제품</a>
+        <a href="#help">도움말</a>
+        <a href="../" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+    <div class="hero">
+      <h1>KHOA S-100 Viewer</h1>
+      <p>IHO S-100 표준 데이터셋을 열어 화면에 표시하는 무료 Windows 프로그램입니다. 전자해도, 수심, 조위, 해류, 항행경보 등을 볼 수 있습니다.</p>
+      <div class="actions">
+        <a class="btn" id="download" href="https://github.com/S-100ExpertTeam/khoa-s100-viewer/releases/latest">Windows용 내려받기</a>
+        <a class="btn ghost" href="https://github.com/S-100ExpertTeam/khoa-s100-viewer/raw/master/Documents/User%20Manual%20-%20KR.pdf">사용자 설명서 (PDF)</a>
+      </div>
+      <p class="version" id="version" data-template="최신 버전 {version}, {date} 배포. 64비트 Windows용."></p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="about">
+    <h2>소개</h2>
+    <p>KHOA S-100 Viewer는 국립해양조사원(KHOA)이 S-100 데이터와 카탈로그를 확인하고 시험하기 위해 만든 프로그램입니다. ISO/IEC 8211, GML, HDF5 형식의 데이터셋을 읽고 제품별 포트레이얼 카탈로그에 따라 그립니다.</p>
+    <p>해도를 읽고 묘화 규칙을 적용해 그리는 일은 S-100 Expert Team의 오픈소스 S-100 라이브러리 <a href="https://github.com/S-100ExpertTeam/OpenS100">OpenS100</a>으로 합니다.</p>
+  </section>
+
+  <section id="install">
+    <h2>내려받기와 설치</h2>
+    <ol class="steps">
+      <li><a href="https://github.com/S-100ExpertTeam/khoa-s100-viewer/releases/latest">최신 릴리스</a>를 열고 <strong>Assets</strong>에서 <code>KHOA.S-100.Viewer.&lt;버전&gt;.-.Installer.exe</code>를 내려받습니다.</li>
+      <li>설치 파일을 실행합니다. Windows가 관리자 권한을 요청합니다.</li>
+      <li>설치 폴더를 고릅니다. 기본값은 <code>C:\Program Files\KHOA S-100 Viewer</code>입니다. 업그레이드할 때는 기존 설치 폴더가 제시됩니다.</li>
+      <li>바탕 화면 바로 가기를 만들지 고른 뒤 <strong>Install</strong>을 선택합니다.</li>
+      <li><strong>Finish</strong>를 선택합니다. <strong>Launch KHOA S-100 Viewer</strong>가 선택되어 있으면 뷰어가 바로 실행됩니다.</li>
+    </ol>
+    <div class="grid">
+      <div class="card">
+        <h3>시스템 요구 사항</h3>
+        <ul>
+          <li>64비트 Windows</li>
+          <li>메모리 2GB 이상</li>
+          <li>디스크 공간 1GB 이상</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>뷰어가 실행되지 않을 때</h3>
+        <p><a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Microsoft Visual C++ 재배포 가능 패키지(Visual Studio 2015-2022, x64)</a>를 설치한 뒤 다시 실행해 보세요.</p>
+      </div>
+      <div class="card">
+        <h3>업그레이드와 제거</h3>
+        <p>업그레이드하려면 기존 설치 위에 새 설치 파일을 실행합니다. 설정은 그대로 남습니다. 제거는 Windows의 <strong>설정 &gt; 앱 &gt; 설치된 앱</strong>에서 합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="run">
+    <h2>실행</h2>
+    <p>시작 메뉴나 바탕 화면 바로 가기에서 <strong>KHOA S-100 Viewer</strong>를 실행하거나, 설치 폴더의 <code>bin\KHOA S-100 Viewer.exe</code>를 실행합니다. 뷰어는 세계 배경 지도와 함께 열립니다.</p>
+    <p class="muted">설정, 마지막 화면, 작업 파일은 <code>%LOCALAPPDATA%\KHOA S-100 Viewer</code>에 저장됩니다. 설치 폴더에는 아무것도 쓰지 않습니다.</p>
+  </section>
+
+  <section id="open">
+    <h2>데이터셋 열기</h2>
+    <ol class="steps">
+      <li>리본의 <strong>Layer</strong> 그룹에서 <strong>Open</strong>을 선택합니다.</li>
+      <li>데이터셋 파일을 고릅니다. ISO/IEC 8211(<code>.000</code>), GML(<code>.gml</code>), HDF5(<code>.h5</code>)를 열 수 있습니다.</li>
+      <li>뷰어가 해당 제품의 피처 카탈로그와 포트레이얼 카탈로그를 골라 데이터셋을 그립니다. 맞는 카탈로그가 둘 이상이면 대화 상자에서 하나를 고릅니다.</li>
+      <li><strong>Zoom to Layer</strong>를 선택하면 지도가 데이터셋 위치로 이동합니다.</li>
+    </ol>
+    <p>피처의 내용을 보려면 Layer Manager에서 레이어를 선택한 뒤 지도에서 피처를 선택합니다. 속성, 기하 정보, 관련 객체가 옆 창에 표시됩니다.</p>
+  </section>
+
+  <section id="features">
+    <h2>할 수 있는 일</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>보기</h3>
+        <ul>
+          <li>지도를 끌어서 이동하고, 마우스 휠·확대/축소 버튼·영역 지정으로 확대·축소합니다.</li>
+          <li>위도와 경도를 입력해 그 위치로 이동합니다.</li>
+          <li>세계 배경 지도를 켜고 끕니다.</li>
+          <li>마우스 위치의 좌표와 화면 축척을 봅니다.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>레이어</h3>
+        <ul>
+          <li>데이터셋 여러 개를 각각 레이어로 동시에 엽니다.</li>
+          <li>레이어를 켜고 끄고, 그리는 순서를 바꾸고, 닫습니다.</li>
+          <li>데이터셋 식별 정보(제품, 판, 인코딩 등)를 봅니다.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>피처 정보</h3>
+        <ul>
+          <li>피처를 선택해 속성을 봅니다. 복합 속성도 표시됩니다.</li>
+          <li>벡터 정보(점, 곡선, 면과 그 연관)를 봅니다.</li>
+          <li>관련된 피처와 정보 유형을 봅니다.</li>
+          <li>기하가 없는 피처와 정보 유형을 목록으로 봅니다.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>측정</h3>
+        <ul>
+          <li>지도에서 거리와 면적을 잽니다.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>격자 데이터</h3>
+        <ul>
+          <li>S-102 수심은 설정의 안전 수심에 따라 색으로 구분됩니다.</li>
+          <li>S-104 조위와 S-111 해류는 선택한 시각의 값을 표시합니다.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Dataset Manager</h3>
+        <ul>
+          <li>데이터셋, 피처 카탈로그, 포트레이얼 카탈로그, 지원 파일을 내 컴퓨터의 System Database에 설치합니다.</li>
+          <li>S-100 Part 15로 보호된 교환 세트를 복호화합니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="products">
+    <h2>지원 제품</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">제품</th><th scope="col">이름</th><th scope="col">형식</th></tr></thead>
+        <tbody>
+          <tr><td>S-101</td><td>전자해도 (Electronic Navigational Chart)</td><td>ISO/IEC 8211</td></tr>
+          <tr><td>S-102</td><td>수심 표면 (Bathymetric Surface)</td><td>HDF5</td></tr>
+          <tr><td>S-104</td><td>조위 정보 (Water Level Information for Surface Navigation)</td><td>HDF5</td></tr>
+          <tr><td>S-111</td><td>해류 (Surface Currents)</td><td>HDF5</td></tr>
+          <tr><td>S-122</td><td>해양 보호 구역 (Marine Protected Areas)</td><td>GML</td></tr>
+          <tr><td>S-123</td><td>해상 무선 서비스 (Marine Radio Services)</td><td>GML</td></tr>
+          <tr><td>S-124</td><td>항행경보 (Navigational Warnings)</td><td>GML</td></tr>
+          <tr><td>S-127</td><td>해상 교통 관리 (Marine Traffic Management)</td><td>GML</td></tr>
+          <tr><td>S-128</td><td>항해용 간행물 목록 (Catalogue of Nautical Products)</td><td>GML</td></tr>
+          <tr><td>S-130</td><td>전 세계 해역 구획 (Polygonal Demarcations of Global Sea Areas)</td><td>GML</td></tr>
+          <tr><td>S-131</td><td>항만 시설 (Marine Harbour Infrastructure)</td><td>GML</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top:14px">이 제품들의 카탈로그는 뷰어와 함께 설치됩니다. 다른 카탈로그는 Dataset Manager에서 추가할 수 있습니다. S-100 제품 표준 가운데 상당수는 아직 작성 중이어서, 설치된 카탈로그와 다른 버전으로 만든 데이터셋은 일부가 그려지지 않을 수 있습니다.</p>
+  </section>
+
+  <section id="help">
+    <h2>도움말</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>문서</h3>
+        <ul>
+          <li><a href="https://github.com/S-100ExpertTeam/khoa-s100-viewer/raw/master/Documents/User%20Manual%20-%20KR.pdf">사용자 설명서, 국문 (PDF)</a></li>
+          <li><a href="https://github.com/S-100ExpertTeam/khoa-s100-viewer/raw/master/Documents/User%20Manual%20-%20EN.pdf">사용자 설명서, 영문 (PDF)</a></li>
+          <li><a href="https://github.com/S-100ExpertTeam/khoa-s100-viewer/blob/master/CHANGELOG.md">버전별 변경 내역 (영문)</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>문제와 문의</h3>
+        <p><a href="https://github.com/S-100ExpertTeam/khoa-s100-viewer/issues">GitHub Issues</a>에 이슈를 등록해 주세요. 뷰어 버전, 데이터셋의 제품과 버전, 문제가 생기기 전에 한 작업을 함께 적어 주시면 도움이 됩니다.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <ul>
+      <li><a href="https://www.khoa.go.kr/">국립해양조사원 (KHOA)</a></li>
+      <li><a href="https://www.kriso.re.kr/">선박해양플랜트연구소 (KRISO)</a></li>
+      <li>BLUEMAP Inc.</li>
+    </ul>
+    <p>KHOA S-100 Viewer는 <a href="https://github.com/S-100ExpertTeam/khoa-s100-viewer/blob/master/LICENSE.TXT">LGPLv3</a>로 배포됩니다. <a href="https://github.com/S-100ExpertTeam/khoa-s100-viewer">GitHub 저장소</a></p>
+  </div>
+</footer>
+<script src="../latest.js"></script>
+</body>
+</html>
