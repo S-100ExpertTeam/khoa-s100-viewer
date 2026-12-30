@@ -10,6 +10,8 @@ Changes in each version are listed in [CHANGELOG.md](CHANGELOG.md).
 KHOA S-100 Viewer is a GIS software that complies with the IHO S-100 standard.  
 This project was released as open source project in December 2021. ([OpenS100](https://github.com/S-100ExpertTeam/OpenS100))
 
+The charts are read, portrayed and drawn with **[OpenS100](https://github.com/S-100ExpertTeam/OpenS100)**, the open-source S-100 library of the S-100 Expert Team.
+
 # Supported S-100 based standards
 * S-101 Electronic Navigational Chart
 * S-102 Bathymetric Surface
