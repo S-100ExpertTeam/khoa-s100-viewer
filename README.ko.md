@@ -4,6 +4,8 @@
 
 KHOA S-100 Viewer는 IHO S-100 표준 데이터셋을 열어 화면에 표시하는 무료 Windows 프로그램입니다. 전자해도, 수심, 조위, 해류, 항행경보 등을 볼 수 있습니다. 국립해양조사원(KHOA)이 S-100 데이터와 카탈로그를 확인하고 시험하기 위해 만들었습니다.
 
+![S-101 전자해도를 표시한 KHOA S-100 Viewer](docs/images/chart-s101.png)
+
 해도를 읽고 묘화 규칙을 적용해 그리는 일은 S-100 Expert Team의 오픈소스 S-100 라이브러리 **[OpenS100](https://github.com/S-100ExpertTeam/OpenS100)**으로 합니다.
 
 이 저장소는 프로그램을 배포하는 곳입니다. 설치 파일([Releases](https://github.com/S-100ExpertTeam/khoa-s100-viewer/releases)), 사용자 설명서, 변경 내역이 있습니다.
@@ -75,6 +77,8 @@ KHOA S-100 Viewer는 IHO S-100 표준 데이터셋을 열어 화면에 표시하
 
 - S-102 수심은 설정의 안전 수심에 따라 색으로 구분됩니다.
 - S-104 조위와 S-111 해류는 선택한 시각의 값을 표시합니다.
+
+![화살표로 표시한 S-111 해류](docs/images/currents-s111.png)
 
 ### Dataset Manager
 

@@ -12,6 +12,8 @@ Changes in each version are listed in [CHANGELOG.md](CHANGELOG.md).
 
 KHOA S-100 Viewer is a free Windows program that opens and displays datasets of the IHO S-100 standard: electronic navigational charts, bathymetry, water levels, surface currents, navigational warnings and more. It was made by the Korea Hydrographic and Oceanographic Agency (KHOA) to check and test S-100 data and catalogues.
 
+![KHOA S-100 Viewer showing an S-101 electronic navigational chart](docs/images/chart-s101.png)
+
 The charts are read, portrayed and drawn with **[OpenS100](https://github.com/S-100ExpertTeam/OpenS100)**, the open-source S-100 library of the S-100 Expert Team.
 
 This repository distributes the program. It holds the installer (under [Releases](https://github.com/S-100ExpertTeam/khoa-s100-viewer/releases)), the user manual and the list of changes.
@@ -83,6 +85,8 @@ To see what a feature is, select the layer in the Layer Manager and then select 
 
 - S-102 bathymetry is shaded with the safety depth of the settings.
 - S-104 water levels and S-111 surface currents can be shown for the time you select.
+
+![S-111 surface currents drawn as arrows](docs/images/currents-s111.png)
 
 ### Dataset Manager
 

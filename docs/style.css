@@ -87,5 +87,8 @@ table { width: 100%; border-collapse: collapse; background: var(--surface); }
 th, td { text-align: left; padding: 10px 14px; border: 1px solid var(--line); vertical-align: top; }
 th { font-weight: 600; }
 td:first-child { white-space: nowrap; font-weight: 600; }
+figure { margin: 28px 0 0; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; }
 footer { margin-top: 48px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 footer ul { margin: 0 0 12px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 20px; }
