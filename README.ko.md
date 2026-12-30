@@ -109,6 +109,24 @@ KHOA S-100 Viewer는 IHO S-100 표준 데이터셋을 열어 화면에 표시하
 
 S-100 제품 표준 가운데 상당수는 아직 작성 중입니다. 설치된 카탈로그와 다른 버전으로 만든 데이터셋은 일부가 그려지지 않을 수 있습니다.
 
+## 화면
+
+**S-102**
+
+![S-102 수심 격자, 깊이에 따라 색으로 표시](docs/images/bathymetry-s102.png)
+
+**S-104**
+
+![S-104 조위, 고른 시각의 값으로 표시](docs/images/waterlevel-s104.png)
+
+**S-124**
+
+![S-124 항행경보와 그 구역](docs/images/warning-s124.png)
+
+**S-128**
+
+![S-128 해양 제품 카탈로그, 바탕 지도 위의 범위](docs/images/catalogue-s128.png)
+
 ## 문서
 
 - 사용자 설명서: [영문](Documents/User%20Manual%20-%20EN.pdf), [국문](Documents/User%20Manual%20-%20KR.pdf)

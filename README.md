@@ -117,6 +117,24 @@ The feature catalogues and portrayal catalogues of these products are installed 
 
 Many S-100 product specifications are still being written. A dataset made for a different version of a product than the installed catalogue may not be drawn in full.
 
+## Screenshots
+
+**S-102**
+
+![S-102 bathymetric surface, coloured by depth](docs/images/bathymetry-s102.png)
+
+**S-104**
+
+![S-104 water levels, shown as values at a chosen time](docs/images/waterlevel-s104.png)
+
+**S-124**
+
+![S-124 navigational warning with its area](docs/images/warning-s124.png)
+
+**S-128**
+
+![S-128 catalogue of nautical products, coverage over the base map](docs/images/catalogue-s128.png)
+
 ## Documents
 
 - User Manual: [English](Documents/User%20Manual%20-%20EN.pdf), [Korean](Documents/User%20Manual%20-%20KR.pdf)
