@@ -149,4 +149,4 @@ KHOA S-100 Viewer는 [LGPLv3](LICENSE.TXT)로 배포됩니다.
 - [국립해양조사원 (KHOA)](https://www.khoa.go.kr/)
 - [선박해양플랜트연구소 (KRISO)](https://www.kriso.re.kr/)
 - THE PROST Inc. (~2021)
-- BLUEMAP Inc. (2022~)
+- [BLUEMAP Inc.](https://www.bluemap.dev) (2022~)
