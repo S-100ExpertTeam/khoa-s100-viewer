@@ -3,6 +3,30 @@
 Changes in each version of KHOA S-100 Viewer, newest first.
 This file is written from the release notes when a release is published.
 
+## 1.0.27 (2027-01-01)
+### New Features
+* Charts are now drawn with [OpenS100](https://github.com/S-100ExpertTeam/OpenS100).
+* S-104 water levels are drawn as numbers. Turn them on in Settings. The Time panel steps through the records of the dataset.
+* Feature and portrayal catalogues for S-123, S-125, S-411 and S-412 are shipped with the viewer, and S-122 is updated to 2.0.0. The Dataset Manager lists the shipped catalogues.
+* New Layer asks for the product and for ISO 8211 or GML.
+* Route planning with cross-track limits, a route check against the chart, and a sail along the route.
+* Own ship and AIS targets are drawn on the chart.
+* The list of the navigational warnings (S-124) that are open.
+* Chart information and the feature list of a layer.
+* Update files are applied to their cell.
+* An interoperability catalogue (S-98, levels 1 and 2) can be opened and applied.
+* S-102 depths can be coloured with a colour map, and a no-go area can be shown from the safety contour.
+* The background under the charts can be switched in Settings.
+
+### Improvements
+* Closing or removing a layer with unsaved changes asks first.
+* The last view is saved to `%LOCALAPPDATA%\KHOA S-100 Viewer`, not the install folder.
+* GML datasets are read with positions as latitude, longitude.
+
+### Bug Fixes
+* Fixed S-128 datasets that were not drawn.
+* Fixed a crash when an S-124 area feature was made.
+
 ## 1.0.26 (2026-12-13)
 ### New Features
 * The installer now lets you choose the install folder. The default is `C:\Program Files\KHOA S-100 Viewer`. An upgrade offers the folder of the existing install.
